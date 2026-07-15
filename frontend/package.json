@@ -1,0 +1,52 @@
+{
+  "name": "frontend",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "dev:safe": "powershell -NoProfile -ExecutionPolicy Bypass -File devtools/start-safe-dev.ps1",
+    "dev:stop": "powershell -NoProfile -ExecutionPolicy Bypass -File devtools/stop-safe-dev.ps1",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "dev:sms-test": "tsx devtools/sms-test.ts",
+    "dev:clarification-test": "tsx devtools/clarification-flow-test.ts",
+    "dev:catalog-test": "tsx devtools/source-catalog-test.ts",
+    "dev:cloud-translation-test": "tsx devtools/cloud-translation-test.ts",
+    "dev:editorial-directions-test": "tsx devtools/editorial-directions-test.ts",
+    "dev:philosophy-keywords": "tsx devtools/philosophy-keywords.ts",
+    "dev:philosophy-weights": "tsx devtools/philosophy-weighting.ts",
+    "dev:db:generate": "drizzle-kit generate",
+    "dev:db:migrate": "tsx devtools/db-migrate.ts",
+    "dev:db:seed": "tsx devtools/db-seed.ts",
+    "dev:auth-test": "tsx devtools/auth-test.ts",
+    "dev:m6-test": "tsx devtools/m6-test.ts",
+    "dev:m7-test": "tsx devtools/m7-test.ts",
+    "dev:security-test": "tsx devtools/security-test.ts",
+    "dev:journey-test": "tsx devtools/release-journey-test.ts",
+    "dev:release-test": "pnpm dev:journey-test && pnpm dev:sms-test && pnpm dev:clarification-test && pnpm dev:catalog-test && pnpm dev:editorial-directions-test && pnpm dev:cloud-translation-test && pnpm dev:auth-test && pnpm dev:m6-test && pnpm dev:m7-test && pnpm dev:security-test && pnpm lint && pnpm build",
+    "dev:retention-cleanup": "tsx devtools/retention-cleanup.ts"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "better-sqlite3": "^12.11.1",
+    "drizzle-orm": "^0.45.2",
+    "next": "16.2.6",
+    "react": "19.2.4",
+    "react-dom": "19.2.4",
+    "server-only": "^0.0.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4",
+    "@types/better-sqlite3": "^7.6.13",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "drizzle-kit": "^0.31.10",
+    "eslint": "^9",
+    "eslint-config-next": "16.2.6",
+    "tailwindcss": "^4",
+    "tsx": "^4.23.0",
+    "typescript": "^5"
+  }
+}

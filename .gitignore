@@ -1,0 +1,32 @@
+# Workspace caches and dependencies
+.pnpm-store/
+**/node_modules/
+**/.next/
+**/out/
+!frontend/src/app/out/
+!frontend/src/app/out/**
+**/build/
+
+# Secrets and local provider configuration
+**/.env*
+!**/.env*.example
+
+# Local runtime state
+*.pid
+*.log
+*.tsbuildinfo
+
+# Local PhiloGuide SQLite databases and journals
+frontend/data/*.sqlite
+frontend/data/*.sqlite-shm
+frontend/data/*.sqlite-wal
+
+# Large legacy archive; the live files are versioned separately
+docs.zip
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Microsoft Office temporary lock files
+~$*
